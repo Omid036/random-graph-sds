@@ -15,6 +15,7 @@ class SDS:
         self.update_order = update_order
         self.seed = seed
         self.threshold = threshold
+        self.rng = random.Random(seed)
 
     def get_update_order(self):
         """
@@ -29,7 +30,7 @@ class SDS:
         if self.update_order == "random":
             rng = random.Random(self.seed)
             order = nodes.copy()
-            rng.shuffle(order)
+            self.rng.shuffle(order)
             return order
 
         raise ValueError(
