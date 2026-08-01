@@ -1,0 +1,92 @@
+[
+    {
+        "p": 0.05,
+        "n_nodes": 30,
+        "n_edges": 19,
+        "average_degree": 1.2666666666666666,
+        "connected": false,
+        "cycle_length": 1,
+        "transient_length": 1
+    },
+    {
+        "p": 0.1,
+        "n_nodes": 30,
+        "n_edges": 42,
+        "average_degree": 2.8,
+        "connected": false,
+        "cycle_length": 1,
+        "transient_length": 1
+    },
+    {
+        "p": 0.2,
+        "n_nodes": 30,
+        "n_edges": 103,
+        "average_degree": 6.866666666666666,
+        "connected": true,
+        "cycle_length": 1,
+        "transient_length": 3
+    },
+    {
+        "p": 0.3,
+        "n_nodes": 30,
+        "n_edges": 115,
+        "average_degree": 7.666666666666667,
+        "connected": true,
+        "cycle_length": 1,
+        "transient_length": 2
+    },
+    {
+        "p": 0.4,
+        "n_nodes": 30,
+        "n_edges": 177,
+        "average_degree": 11.8,
+        "connected": true,
+        "cycle_length": 1,
+        "transient_length": 2
+    },
+    {
+        "p": 0.5,
+        "n_nodes": 30,
+        "n_edges": 209,
+        "average_degree": 13.933333333333334,
+        "connected": true,
+        "cycle_length": 1,
+        "transient_length": 1
+    },
+    {
+        "p": 0.6,
+        "n_nodes": 30,
+        "n_edges": 238,
+        "average_degree": 15.866666666666667,
+        "connected": true,
+        "cycle_length": 1,
+        "transient_length": 1
+    },
+    {
+        "p": 0.7,
+        "n_nodes": 30,
+        "n_edges": 322,
+        "average_degree": 21.466666666666665,
+        "connected": true,
+        "cycle_length": 1,
+        "transient_length": 2
+    },
+    {
+        "p": 0.8,
+        "n_nodes": 30,
+        "n_edges": 349,
+        "average_degree": 23.266666666666666,
+        "connected": true,
+        "cycle_length": 1,
+        "transient_length": 2
+    },
+    {
+        "p": 0.9,
+        "n_nodes": 30,
+        "n_edges": 386,
+        "average_degree": 25.733333333333334,
+        "connected": true,
+        "cycle_length": 1,
+        "transient_length": 2
+    }
+]

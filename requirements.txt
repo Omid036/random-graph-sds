@@ -1,0 +1,48 @@
+# Sequential Dynamical Systems on Erdős–Rényi Random Graphs
+
+## Mathematical Model
+
+We consider an Erdős–Rényi random graph
+
+G ~ G(n,p).
+
+Each vertex has a binary state:
+
+x_v ∈ {0,1}.
+
+For every vertex v, a local update function F_v determines
+the next state of v.
+
+Given an update order
+
+π = (v_1,...,v_n),
+
+the global SDS map is
+
+F_{G,π}
+=
+F_{v_n} ∘ ... ∘ F_{v_1}.
+
+The resulting dynamics are
+
+x_{t+1} = F_{G,π}(x_t).
+
+## Experiments
+
+The project investigates:
+
+1. The effect of p.
+2. The effect of n.
+3. The effect of update order.
+
+## Installation
+
+pip install -r requirements.txt
+
+## Running
+
+python experiments/experiment_p.py
+
+python experiments/experiment_n.py
+
+python experiments/experiment_order.py
