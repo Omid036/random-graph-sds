@@ -186,3 +186,19 @@ def experiment_3_increasing_rounds(
         })
 
     return results
+
+def experiment_4_varying_n(n_values, p, n_rounds, seed, local_rule, threshold=0.5):
+    results = []
+    for n_value in n_values:
+        g_inst = make_graph_instance(n_value, p, seed)
+        g = g_inst.graph
+        init = make_random_initial_state(g, seed)
+        sds = SDS(g, local_rule, update_order="random", seed=seed, threshold=threshold)
+        hist = run_sds(sds, init, n_rounds)
+        cycle = find_cycle(hist)
+        results.append({
+            "n": n_value,
+            "cycle_length": cycle["cycle_length"] if cycle else None,
+            "transient_length": cycle["transient_length"] if cycle else None
+        })
+    return results
