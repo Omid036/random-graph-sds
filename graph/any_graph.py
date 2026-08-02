@@ -1,7 +1,7 @@
 import networkx as nx
 
 
-def generate_graph(source, directed=False, relabel=False):
+def custom_graph(source, directed=False, relabel=False):
     """
     Wrap an arbitrary graph so it follows the same interface as the other
     generators in graphs/ (erdos_renyi.py, complete.py, cycle.py, ...).
