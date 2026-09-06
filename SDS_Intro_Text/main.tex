@@ -1,0 +1,295 @@
+\documentclass[12pt]{article}
+
+% ---------- Packages ----------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm, thmtools}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+
+% ---------- Course Info (EDIT HERE ONLY) ----------
+\newcommand{\university}{University of Tehran}
+\newcommand{\department}{MSCS Department}
+\newcommand{\course}{Dynamical Systems}
+
+% ---------- Header ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Dynamical Systems Class of Dr. Rokni}
+\rhead{1404-2 Semester at UTMSCS}
+\cfoot{\thepage}
+
+% ---------- Environments ----------
+% Theorem environment
+\newcounter{theorem}
+\newenvironment{theorem}{
+    \stepcounter{theorem}
+    \vspace{1em}
+    \noindent\textbf{Theorem \thetheorem.}
+}{\vspace{1em}}
+
+% Proposition environment
+\newcounter{proposition}
+\newenvironment{proposition}{
+    \stepcounter{proposition}
+    \vspace{1em}
+    \noindent\textbf{Proposition \theproposition.}
+}{\vspace{1em}}
+
+% Companion proof environment
+\newenvironment{proof}{
+    \par\vspace{0.5em}
+    \noindent\textit{Proof.}
+}{
+    \hfill$\square$\par\vspace{1em}
+}
+
+% Problem environment
+\newcounter{problem}
+\newenvironment{problem}{
+    \stepcounter{problem}
+    \vspace{1em}
+    \noindent\textbf{Problem \theproblem.}
+}{\vspace{1em}}
+
+% Example environment
+\newcounter{example}
+\newenvironment{example}
+{
+    \stepcounter{example}
+    \vspace{1em}
+    \noindent\textbf{Example \theexample.}
+}
+{
+    \hfill$\blacktriangleleft$
+    \vspace{1em}
+}
+
+% Companion solution environment
+\newenvironment{solution}{
+    \par\vspace{0.5em}
+    \noindent\textit{Solution.}
+}{
+    \hfill$\square$\par\vspace{1em}
+}
+
+% Note box
+\newtcolorbox{notebox}{
+    colback=cyan!15!blue!5,
+    colframe=cyan!70,
+    title=Note
+}
+
+% Historical box (darker blue than note box)
+\newtcolorbox{historicalbox}{
+    colback=cyan!15!blue!5,
+    colframe=blue!50!grey!60,
+    title=Historical Note
+}
+
+% Idea box (medium blue, between note and solution in shade)
+\newtcolorbox{ideabox}{
+    colback=cyan!15!blue!5,
+    colframe=cyan!50!blue!100,
+    title=Idea
+}
+
+% ---------- Document ----------
+\begin{document}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.2\linewidth]{UTLogo.png}
+\end{figure}
+
+\begin{minipage}{2in}
+    {\textbf{\university}}
+    
+    {\department}
+\end{minipage}
+\hfill
+\begin{minipage}{2in}
+    {\textbf{A Project About:}}
+    
+    {Dynamics on Graphs}
+\end{minipage}
+\vspace{1em}
+
+\begin{center}
+Saam Yavari, Omid Amini, Zahra Kamali, Ehsan Tabrizi
+\end{center}
+
+
+% ===========================================
+
+\tableofcontents
+\newpage
+
+\section{What is a Sequential Dynamical System?}
+Our first chapter, essentially a summary of the first two chapters of [1], is an introduction to the main mathematical structure we wish to work with: the SDS. We begin with an example. Consider the 4-cycle as \textbf{graph} $Y$, and assign to each of its vertices a \textbf{state} in the finite set $K = \{0,1\} = 2$. We can interpret this binary value as telling us whether that vertex is turned \textit{on} or \textit{off}. (In general, $K$ is usually taken to be a finite field $\mathbb{F}_p$).
+
+\begin{center}
+\begin{tikzpicture}[
+    every node/.style={circle, draw, minimum size=0.8cm, font=\large},
+    on/.style={fill=cyan!30},
+    off/.style={fill=pink!30}
+  ]
+  % Vertices of the 4-cycle (arbitrary states)
+  \node[on]  (v1) at (0,0) {1};
+  \node[on]  (v2) at (2,0) {1};
+  \node[off] (v3) at (2,2) {0};
+  \node[off] (v4) at (0,2) {0};
+
+  % Edges of the cycle
+  \draw (v1) -- (v2) -- (v3) -- (v4) -- (v1);
+
+  % Label the graph
+  \node at (1,-1) {$Y$};
+
+  % Legend
+  \node[on, minimum size=0.8cm] (leg1) at (3.2,0.5) {1};
+  \node[off, minimum size=0.8cm] (leg0) at (3.2,1.5) {0};
+  \node at (4.2,0.5) {on};
+  \node at (4.2,1.5) {off};
+\end{tikzpicture}
+\end{center}
+
+Now, for each vertex or node\footnote{We use node and vertex interchangeably}, we define a \textbf{node update function} that takes as input the state of that node and all of its neighbors (i.e. the \textit{local} neighborhood) and gives as output the \textit{new} state of that node. For our example, each node has exactly 2 neighbors, so the update function takes 3 nodes as input and returns 1. Consider the three variable NOR gate:
+$$NOR:K^3 \to K, \; \; \; NOR(x,y,z) = (1+x)(1+y)(1+z) \mod 2$$
+Which returns 1 if and only if all inputs are 0. Define this to be the the node update function for every node in our graph, thus "updating" a node is equivalent to looking at that node and both of its neighbors, setting that node to 1 if all 3 are zero and setting it to 0 otherwise. (Here we use the same update function for each node, but this is not generally the case.) For example:
+
+\begin{center}
+\begin{tikzpicture}[
+    every node/.style={font=\large},
+    vertex/.style={circle,draw,minimum size=0.8cm},
+    on/.style={vertex,fill=cyan!30},
+    off/.style={vertex,fill=pink!30},
+    >=latex
+]
+
+%-------------------------------------------------
+% Graph
+%-------------------------------------------------
+\node[off, very thick, draw=red] (v) at (0,0) {$0$};
+\node[off] (l) at (-2,0) {$0$};
+\node[off] (r) at (2,0) {$0$};
+
+\draw (l)--(v)--(r);
+
+\node at (0,-1.1) {Local neighborhood};
+
+%-------------------------------------------------
+% Arrow
+%-------------------------------------------------
+\draw[->,thick] (2.8,0) -- (4.8,0);
+
+%-------------------------------------------------
+% NOR gate
+%-------------------------------------------------
+\node[
+    draw,
+    rounded corners,
+    minimum width=2.2cm,
+    minimum height=1.4cm,
+    align=center
+] (gate) at (6.2,0)
+{NOR};
+
+% Inputs
+\draw[->] (4.8,0.45) -- (5.1,0.45);
+\draw[->] (4.8,0) -- (5.1,0);
+\draw[->] (4.8,-0.45) -- (5.1,-0.45);
+
+% Output
+\draw[->,thick] (7.3,0) -- (8.8,0);
+
+\node[on] (out) at (10,0) {$1$};
+
+\node at (10,-1.1)
+{Updated node};
+
+\end{tikzpicture}
+\end{center}
+
+Finally, we require an \textbf{update order} that specifies what order to update the nodes in at each step. The updates are done according to this order, \textit{sequentially}, which is where the first S in SDS comes from. Suppose the nodes are named $0, 1, 2, 3$ and our update order is $w:=0123$. (Usually, we take $w$ to be a permutation of the nodes, but we can in genral take it as any word and so it can include repeats, like $010203$.)
+
+Now let $\varphi$ be the function that takes this entire system at a certain system state, and then applies a node update to each node sequentially according to the update order word. This is what we call a \textbf{system update}. Consider each state of the system as a vector in $K^4$, and let $\psi(x,t) = \varphi^t(x)$ for each $x \in K^4$ and $t \in \mathbb{Z}$. Thus $(K^4, \mathbb{Z}, \psi)$ is a dynamical system!
+
+In the general case, an SDS or sequential dynamical system is a triple of the form $(Y, (F_v)_v, \pi)$ where:
+
+\begin{itemize}
+
+    \item $Y$ is an undirected $n$-graph $(V, E)$ or $(v[Y], e[Y], \omega, \tau)$\footnote{This depends on what definition you use for a graph. We use the latter definition, where $\omega, \tau:e[Y]\to v[Y]$ are funcions from the edges to the vertices such that $\omega(e)$ is the starting vertex of the edge $e$ and $\tau(e)$ is the ending (terminus) edge.} where each vertex or node has a "state" in a finite set $K$, usually taken as a finite field. The special case of $K = \{0,1\} = \mathbb{F}_2$ is referred to as \textit{binary states}.
+
+    \item Each node $v$ has an update function $f:K^n \to K$ that takes as input the states of our node $v$ and all of its neighboring nodes and specifies the new state of $v$.\footnote{Henning takes this map as $f:K^{deg(v)+1} \to K$ and gives it as input only the states of the neighbors of $v$, which to me seems like unnecessary formalism when $K$ and $n$ are both finite. Of course, such things must be taken into consideration for efficiency of simulation programs.} We then define a local function $F_v:K^n \to K^n$ which formally updates that node, so for $x \in K^n$:
+    $$F_{v_i}(x) =F_{v_i} (x_1, x_2, \dots, x_n) = (x_1, x_2, \dots, x_{i-1}, f_{v_i}(x), x_{i+1}, \dots, x_n) $$
+    Which gives us a \textit{vertex-indexed} family of local functions $(F_v)_v$.
+    
+    \item $\pi$ is in general a word over the vertices of $Y$, usually taken as a permutation, that tells us what order to apply the local functions in.
+    
+\end{itemize}
+And the associated SDS-map or \textit{flow} function is the whole system update according to the $(F_v)_v$ and $\pi$:
+$$\varphi := [F_Y, \pi] = F_{\pi_n}\circ\dots \circ F_{\pi_2} \circ F_{\pi_1} = \prod_{v=\pi_1}^{\pi_n} F_v$$
+
+The underlying graph of an SDS, $Y$, is called the \textit{base graph}. An application of the local function $F_v$ is called the \textit{update} or \textit{local update} at v, and an application of $\varphi$ is called a \textit{system update}. Generally we take $\pi$ as a permutation of the indices (i.e. bijective) in which case we call the result a permutation-SDS, but we could also allow $\omega$ instead of $\pi$ to be any word on the vertices and get a word-SDS. The phase space of this dynamical system is a directed graph wherein the vertices are the possible states $x \in K^n$ and an edge goes from $x$ to $y$ if and only if $\varphi(x)=y$.
+
+It should be easy to think of structures similar to the SDS, mainly the Cellular Automata, Boolean Network (random or not), and Finite State Machine. The Cellular Automata, specifically, can be thought of as an SDS over a lattice or grid where updates are performed all at the same time rather than sequentially. In general, synchronous and sequential updates can lead to very different dynamics. 
+
+Although other structures are fascinating, particularly Cellular Automata and more particularly Conway's Game of Life, we focus purely on SDS in this project. Let's see some examples!
+
+\begin{example}
+    There is a scene from the science fiction novel Three-Body Problem wherein thousands of Trisolarans\footnote{A race of aliens that live on a planet with three suns. Alternatively referred to as the San-Ti in the Netflix adaptation, but who watches netflix anyways?} simulate a computer by holding up different flags to indicate "one" or "zero" and essentially becoming bits. Each Trisolaran memorizes a simple rule for deciding when to show one and when to show zero based on what flags the few Trisolarans in front of him are holding. This rule is, essentially, the local function of a binary state SDS!
+\end{example}
+
+\begin{example}
+    Returning to our initial example on the 4-cycle, let us start with system state $(1, 1, 0, 0)$, name our vertices from 0 to 3 and our local (or local update) functions as $Nor_i$ for $i \in \{0,1,2,3\}$. We perform a system update (apply $NOR$) according to the default order $\pi =0123$. Note the sequential nature of the calculation.
+
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=1\linewidth]{nor on circ4 system update.PNG}
+    \end{figure}
+
+Thus $\varphi(1,1,0,0) = [NOR_{\text{4-cycle}}, \pi=0123](1,1,0,0)=(0,0,1,0).$ If we start with $(1,1,0,0)$ and keep performing system updates, we get the sequence
+$$(0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 1), (0, 0, 0, 0), (1, 0, 1, 0), (0, 0, 0, 1), (0, 1, 0, 0), (0, 0, 1, 0)$$
+Which then repeats, giving us an \textit{orbit} in the dynamical system sense. The phase space of this dynamical system is the directed graph depicted below:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{phase space of circ4.PNG}
+\end{figure}
+Where the orbit we previously mentioned has taken center stage.\end{example}
+
+In general, one of the goals of studying SDS is to say as much as we can about the phase space, which encodes all the dybamics, using the triplet we are given: the graph, the local function (aka update rule), and the update order. Our dynamical analysis usually has a local to global nature, as is showcased in the simple example below. This is because the global update (thus flow, thus dynamics) is defined as the composition of local updates.
+
+\begin{example}
+    Take $Y$ as an $n$-cycle graph with binary states, and let the local map or update rule for node $v$ be the \textit{majority} function. This function takes the neighborhood of $v$, which are all binary, and counts the amount of ones and zeroes. If there are more ones, it updates $v$ to one and it updates it to zero otherwise. Note that this is well defined since we take $Y$ as a cycle, so each node has three neighbors, which is odd (i.e. there will never be equally as many ones as there are zeroes).
+
+    A natural question to consider in a dynamical system is the existence and state of equilibria. With this local map, it should be clear that the strings $000$ and $111$ are \textit{local} fixed points, meaning that if they are the neighborhood of a node then updating that node locally does nothing. Similarly, the $n$ vectors that are all zero or all one are fixed points for the phase space of the entire SDS.
+\end{example}
+
+We continue our examples by discussing what practical, real world phenomena can be modeled using SDS.\footnote{We are using the acronym "SDS" for both the singular and plural form.}
+
+Generally, the graph structure of an SDS allows for natural modelling of entities interacting with each other. A node could be an agent, a trader, a moving car, a molecule, an electrical component, a biological cell, an individual susceptible to a disease, peas in a pod, and so on. An edge between nodes $v$ and $w$ implies the entities $v$ and $w$ can interact in some way.
+
+The state of a node can then encode the information we have on that entity, the wealth of a merchant, the speed of a moving car, the personal information of someone in a social network, and so on. The update rule could represent what happens to that entity depending on its surroundings (neighboring entities), or alternatively, what that entity decides to do depending on its surroundings. Thus, dynamics arise.
+
+
+\begin{example}
+    Consider an electrical power network. The electrical componenets themselves are represented as nodes, such as power generators, distribution stations (aka buses), consumers (aka loads), etc. We draw an edge between two nodes if and only if there is an electrical line connecting them, the edges of our graphs are physical lines! Here, the state of a node in $K$ can represent the relevant electrical quantities.
+\end{example}
+
+\begin{example}
+    Consider a social network where each node represents a person. We can use different rules for determining edges. For example, let an edge exist between Alice and Bob if and only if they were in contact for more than $T>0$ minutes, and let the states be binary or ternary. This is a natural model for investigating disease dynamics\footnote{You don't understand, Rick. This zombie apocalypse is just what I needed for a breakthrough in dynamical systems! Now, do you think we should model bites as directed or undirected edges?}. Here, the update rule would decide whether an individual is infected or not based on the infected people they were in contact with. (In a binary system we would only consider "infected" and "not infected", in a ternary system we could consider "pre infection", "infection", and "post infection".)
+
+    Alternatively, we could consider fuzzy edges between people representing how close they are socially, 1 for direct family and 0 for complete strangers, and use this to do game theory or social science!
+\end{example}
+
+\begin{example}
+    Consider traffic! Let each node represent a vehicle and let there be an edge between two vehicles if and only if they are sufficiently close to each other. The state of a node could represent the location, speed, velocity and other relevant information of that vehicle. Here, the update rule represents how the driver decides to move depending on its own state and that of its neighbors.
+\end{example}
+    
+\begin{historicalbox}
+        TRANSIM, short for TRansportation ANalysis SIMulation System, is a large scale computer simulation system that was developed at Los Alamos National Laboratory to simulate and analyze traffic in large metropolitan in the United States. This is one of the systems that motivated the design and definition of the SDS!
+\end{historicalbox}
+
+\end{document}
